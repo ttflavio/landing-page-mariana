@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mariana Mota Arquitetura</title>
+<meta name="description" content="Mariana Mota — Arquitetura e Interiores. Projetos que valorizam seu investimento e transformam sua rotina. João Pessoa • Atendimento online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#EEE9E0;
+  --paper:#F6F3EE;
+  --sand:#C9BFAF;
+  --taupe:#A99F8F;
+  --plum:#4F3B3C;
+  --olive:#4E5330;
+  --wood:#5A3A2C;
+  --ink:#231D1A;
+  --ink-soft:#5C534D;
+  --line:rgba(35,29,26,.14);
+  --ease:cubic-bezier(.7,0,.2,1);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'Jost',sans-serif;font-weight:300;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.loading{overflow:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--plum);color:var(--cream)}
+
+.display{font-family:'Italiana',serif;font-weight:400;letter-spacing:.02em;line-height:1}
+.serif-i{font-family:'Italiana',serif;font-style:normal;color:var(--olive)!important;position:relative;white-space:nowrap}
+.serif-i::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:1px;background:currentColor;opacity:.5}
+.eyebrow{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;font-weight:400;color:var(--ink-soft)}
+.wrap{width:min(1320px,100% - 32px);margin-inline:auto}
+@media(min-width:768px){.wrap{width:min(1320px,100% - 96px)}}
+
+/* ---------- Preloader ---------- */
+.loader{position:fixed;inset:0;z-index:200;background:var(--plum);display:grid;place-items:center;transition:clip-path 1.1s var(--ease);clip-path:inset(0 0 0 0)}
+.loader.done{clip-path:inset(0 0 100% 0)}
+.loader svg{width:120px;height:auto;overflow:visible}
+.loader path{fill:none;stroke:var(--cream);stroke-width:1.2;stroke-dasharray:600;stroke-dashoffset:600;animation:draw 1.6s var(--ease) forwards}
+.loader path:nth-child(2){animation-delay:.25s}
+.loader .ld-name{position:absolute;bottom:12%;left:0;right:0;text-align:center;color:var(--cream);font-size:.7rem;letter-spacing:.5em;opacity:0;animation:fade .8s .9s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:.8}}
+
+/* ---------- Cursor ---------- */
+.cursor{position:fixed;top:0;left:0;width:10px;height:10px;border-radius:50%;background:var(--plum);pointer-events:none;z-index:150;transform:translate(-50%,-50%);transition:width .35s var(--ease-out),height .35s var(--ease-out),background .35s;mix-blend-mode:normal;display:grid;place-items:center}
+.cursor span{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cream);opacity:0;transition:opacity .2s}
+.cursor.big{width:92px;height:92px;background:rgba(79,59,60,.92)}
+.cursor.big span{opacity:1}
+.cursor.hide{opacity:0}
+@media (hover:none),(pointer:coarse){.cursor{display:none}}
+
+/* ---------- Nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:22px 0;transition:background .5s,padding .5s,color .5s;color:var(--cream)}
+.nav.solid{background:rgba(246,243,238,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:14px 0;color:var(--ink);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;flex-direction:column;line-height:1}
+.logo .display{font-size:1.45rem;letter-spacing:.16em}
+.logo small{font-size:.52rem;letter-spacing:.42em;margin-top:5px;opacity:.75}
+.nav ul{display:flex;gap:34px;list-style:none;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase}
+.nav ul a{position:relative;padding:4px 0}
+.nav ul a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav .cta-mini{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;border:1px solid currentColor;padding:10px 18px;border-radius:40px;transition:background .3s,color .3s}
+.nav .cta-mini:hover{background:var(--cream);color:var(--plum)}
+.nav.solid .cta-mini:hover{background:var(--plum);color:var(--cream)}
+.burger{display:none;width:34px;height:20px;position:relative}
+.burger i{position:absolute;left:0;right:0;height:1px;background:currentColor;transition:transform .4s var(--ease),top .4s var(--ease)}
+.burger i:first-child{top:5px}.burger i:last-child{top:14px}
+.menu-open .burger i:first-child{top:10px;transform:rotate(45deg)}
+.menu-open .burger i:last-child{top:10px;transform:rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;z-index:90;background:var(--plum);color:var(--cream);display:flex;flex-direction:column;justify-content:center;padding:0 28px;clip-path:circle(0% at calc(100% - 40px) 40px);transition:clip-path .8s var(--ease)}
+.menu-open .mobile-menu{clip-path:circle(150% at calc(100% - 40px) 40px)}
+.mobile-menu a{font-family:'Italiana',serif;font-size:2.6rem;line-height:1.35;display:block}
+.mobile-menu p{margin-top:40px;font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;opacity:.7}
+.menu-open .nav{color:var(--cream);background:transparent;border-color:transparent;backdrop-filter:none}
+@media(max-width:900px){.nav ul,.nav .cta-mini{display:none}.burger{display:block}}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;color:var(--cream);background:var(--wood)}
+.hero-media{position:absolute;inset:-6% 0;will-change:transform}
+.hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease;transform:scale(1.08)}
+.hero-slide.on{opacity:1;animation:kb 9s linear forwards}
+@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(35,25,22,.55) 0%,rgba(35,25,22,.15) 30%,rgba(45,30,26,.72) 100%),rgba(79,59,60,.18)}
+.hero-content{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:9vh}
+.hero h1{font-size:clamp(3rem,10.5vw,10.5rem);letter-spacing:.06em;line-height:.92}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line span{display:inline-block;transform:translateY(105%);transition:transform 1.3s var(--ease)}
+.ready .hero h1 .line span{transform:none}
+.ready .hero h1 .line:nth-child(2) span{transition-delay:.12s}
+.hero-sub{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:34px;flex-wrap:wrap}
+.hero-sub p{max-width:420px;font-size:1.05rem;opacity:0;transform:translateY(20px);transition:all 1s .5s var(--ease-out)}
+.hero-sub .eyebrow{color:var(--cream);opacity:.85}
+.ready .hero-sub p{opacity:.92;transform:none}
+.hero-dots{display:flex;gap:10px;align-items:center}
+.hero-dots button{width:34px;height:1px;background:rgba(238,233,224,.35);position:relative;overflow:hidden}
+.hero-dots button::after{content:"";position:absolute;inset:0;background:var(--cream);transform:scaleX(0);transform-origin:left}
+.hero-dots button.on::after{animation:bar 6s linear forwards}
+@keyframes bar{to{transform:scaleX(1)}}
+.scroll-hint{position:absolute;right:max(16px,4vw);top:50%;z-index:2;writing-mode:vertical-rl;font-size:.66rem;letter-spacing:.4em;text-transform:uppercase;display:flex;align-items:center;gap:14px;opacity:.8}
+.scroll-hint::after{content:"";width:1px;height:70px;background:linear-gradient(var(--cream),transparent);animation:drip 2.2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:700px){.scroll-hint{display:none}}
+
+/* ---------- Reveal ---------- */
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1.1s var(--ease-out),transform 1.1s var(--ease-out)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.1s}.rv-d2{transition-delay:.2s}.rv-d3{transition-delay:.3s}
+.mask{overflow:hidden;position:relative}
+.mask img{transform:scale(1.25);transition:transform 1.8s var(--ease-out)}
+.mask::after{content:"";position:absolute;inset:0;background:var(--cream);transform-origin:top;transition:transform 1.2s var(--ease)}
+.mask.in::after{transform:scaleY(0)}
+.mask.in img{transform:scale(1)}
+
+section{position:relative}
+.sec{padding:clamp(90px,14vw,180px) 0}
+
+/* ---------- Manifesto ---------- */
+.manifesto .wrap{display:grid;grid-template-columns:1fr;gap:40px}
+.manifesto h2{font-size:clamp(2rem,4.6vw,4.2rem);line-height:1.12;max-width:15ch}
+.manifesto h2 em{font-style:normal;color:var(--plum)}
+.manifesto .words span{opacity:.15;transition:opacity .4s}
+.manifesto .side{display:flex;flex-direction:column;gap:20px;max-width:440px;color:var(--ink-soft)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:30px}
+.stats div{padding:26px 0 0}
+.stats b{font-family:'Italiana',serif;font-weight:400;font-size:clamp(2.2rem,4vw,3.4rem);display:block;color:var(--plum);line-height:1}
+.stats small{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
+@media(min-width:960px){.manifesto .wrap{grid-template-columns:1.5fr 1fr;align-items:end}}
+
+/* ---------- Marquee ---------- */
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:26px 0;background:var(--cream)}
+.marquee-track{display:flex;gap:60px;width:max-content;animation:mq 38s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee span{font-family:'Italiana',serif;font-size:clamp(1.8rem,4vw,3.4rem);white-space:nowrap;display:flex;align-items:center;gap:60px;color:var(--wood)}
+.marquee span::after{content:"⟡";font-size:.5em;color:var(--olive)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- Projects (horizontal) ---------- */
+.projects{background:var(--plum);color:var(--cream)}
+.projects-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding-top:clamp(90px,12vw,150px);margin-bottom:50px}
+.projects-head h2{font-size:clamp(2.6rem,6vw,5.6rem)}
+.projects-head .eyebrow{color:var(--sand)}
+.projects-head p{max-width:360px;opacity:.8}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.filters button{border:1px solid rgba(238,233,224,.3);border-radius:40px;padding:8px 18px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;transition:all .35s}
+.filters button.on,.filters button:hover{background:var(--cream);color:var(--plum);border-color:var(--cream)}
+.h-pin{position:relative}
+.h-sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;padding:70px 0 80px}
+.h-track{display:flex;gap:clamp(18px,2.4vw,34px);padding-left:max(16px,calc((100vw - 1320px)/2));padding-right:10vw;will-change:transform}
+.card{flex:0 0 auto;width:min(clamp(280px,30vw,440px),calc((100vh - 340px)*.8));transition:opacity .5s,filter .5s}
+.card.dim{opacity:.18;filter:grayscale(1)}
+.card:nth-child(even){margin-top:70px}
+.card-img{aspect-ratio:4/5;overflow:hidden;position:relative;background:var(--wood)}
+.card-img img{transition:transform 1.2s var(--ease-out),filter .8s}
+.card:hover .card-img img{transform:scale(1.07)}
+.card-img .tag{position:absolute;top:14px;left:14px;background:rgba(246,243,238,.9);color:var(--ink);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;padding:6px 12px;border-radius:30px}
+.card-meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;gap:12px}
+.card-meta h3{font-family:'Italiana',serif;font-weight:400;font-size:1.6rem}
+.card-meta span{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;opacity:.65;white-space:nowrap}
+.card p{font-size:.92rem;opacity:.7;margin-top:4px}
+.h-progress{position:absolute;bottom:34px;left:max(16px,calc((100vw - 1320px)/2));right:max(16px,calc((100vw - 1320px)/2));height:1px;background:rgba(238,233,224,.2)}
+.h-progress i{position:absolute;left:0;top:0;bottom:0;background:var(--cream);width:0}
+.h-count{position:absolute;bottom:46px;right:max(16px,calc((100vw - 1320px)/2));font-size:.72rem;letter-spacing:.2em}
+@media(max-width:800px){
+  .h-pin{height:auto!important}
+  .h-sticky{position:relative;height:auto;padding:0 0 90px}
+  .h-track{overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:16px;padding-right:16px;transform:none!important;scrollbar-width:none}
+  .h-track::-webkit-scrollbar{display:none}
+  .card{width:78vw;scroll-snap-align:start}
+  .card:nth-child(even){margin-top:0}
+  .h-progress,.h-count{bottom:40px}
+  .h-count{bottom:54px}
+}
+
+/* ---------- Before / After ---------- */
+.compare-sec{background:var(--cream)}
+.compare-sec .wrap{display:grid;gap:50px}
+@media(min-width:960px){.compare-sec .wrap{grid-template-columns:1fr 1.6fr;align-items:center}}
+.compare-sec h2{font-size:clamp(2.4rem,4.6vw,4.2rem);margin:18px 0 22px}
+.compare-sec p{color:var(--ink-soft);max-width:420px}
+.compare{position:relative;aspect-ratio:16/11;overflow:hidden;user-select:none;touch-action:pan-y;cursor:ew-resize;background:var(--sand)}
+.compare img{position:absolute;inset:0}
+.compare .before{filter:grayscale(1) contrast(1.35) brightness(1.15) blur(.3px);}
+.compare .before-wrap{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
+.compare .before-wrap::after{content:"";position:absolute;inset:0;background:
+  repeating-linear-gradient(0deg,transparent 0 39px,rgba(79,59,60,.16) 39px 40px),
+  repeating-linear-gradient(90deg,transparent 0 39px,rgba(79,59,60,.16) 39px 40px);mix-blend-mode:multiply}
+.compare .handle{position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--cream);transform:translateX(-50%)}
+.compare .handle::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:var(--cream);color:var(--plum);display:grid;place-items:center;font-size:1.1rem;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.compare .lbl{position:absolute;bottom:16px;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;background:rgba(246,243,238,.9);padding:7px 13px;border-radius:30px}
+.compare .lbl.l{left:16px}.compare .lbl.r{right:16px}
+
+/* ---------- Services ---------- */
+.services h2{font-size:clamp(2.6rem,6vw,5.4rem);margin-top:16px}
+.services-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:60px}
+.services-head p{max-width:380px;color:var(--ink-soft)}
+.svc{border-top:1px solid var(--line);position:relative}
+.svc:last-child{border-bottom:1px solid var(--line)}
+.svc-btn{width:100%;display:grid;grid-template-columns:60px 1fr 40px;align-items:center;gap:16px;padding:30px 0;text-align:left;transition:padding .5s var(--ease)}
+.svc-btn .n{font-size:.75rem;letter-spacing:.2em;color:var(--taupe)}
+.svc-btn h3{font-family:'Italiana',serif;font-weight:400;font-size:clamp(1.7rem,3.6vw,3rem);line-height:1.1;transition:color .4s,transform .6s var(--ease)}
+.svc-btn .pl{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;position:relative;transition:transform .5s var(--ease),background .4s}
+.svc-btn .pl::before,.svc-btn .pl::after{content:"";position:absolute;top:50%;left:50%;width:12px;height:1px;background:currentColor;transform:translate(-50%,-50%)}
+.svc-btn .pl::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .5s var(--ease)}
+.svc:hover h3{color:var(--plum);transform:translateX(10px)}
+.svc.open .pl{background:var(--plum);color:var(--cream);border-color:var(--plum)}
+.svc.open .pl::after{transform:translate(-50%,-50%) rotate(0)}
+.svc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--ease)}
+.svc.open .svc-body{grid-template-rows:1fr}
+.svc-inner{overflow:hidden}
+.svc-content{display:grid;gap:30px;padding:0 0 40px 76px;color:var(--ink-soft)}
+.svc-content ul{list-style:none;display:grid;gap:8px}
+.svc-content li{display:flex;gap:12px}
+.svc-content li::before{content:"—";color:var(--olive)}
+.svc-content .thumb{aspect-ratio:4/3;overflow:hidden;max-width:380px}
+@media(min-width:900px){.svc-content{grid-template-columns:1.2fr 1fr 1fr}}
+@media(max-width:600px){.svc-btn{grid-template-columns:34px 1fr 40px}.svc-content{padding-left:0}}
+.svc-float{position:fixed;width:260px;aspect-ratio:3/4;pointer-events:none;z-index:40;overflow:hidden;opacity:0;transform:translate(-50%,-50%) scale(.85) rotate(-3deg);transition:opacity .4s,transform .5s var(--ease-out)}
+.svc-float.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-3deg)}
+@media (hover:none),(pointer:coarse){.svc-float{display:none}}
+
+/* ---------- About ---------- */
+.about{background:var(--sand);overflow:hidden}
+.about .wrap{display:grid;gap:60px;align-items:center}
+@media(min-width:960px){.about .wrap{grid-template-columns:1fr 1.1fr}}
+.about-img{position:relative;aspect-ratio:4/5;max-width:520px}
+.about-img .mask{position:absolute;inset:0}
+.about-img .frame{position:absolute;inset:24px -24px -24px 24px;border:1px solid var(--plum);z-index:-1}
+.about-sig{position:absolute;right:-10px;bottom:30px;font-family:'Italiana',serif;font-size:clamp(3rem,6vw,5rem);color:var(--cream);letter-spacing:.08em;text-shadow:0 4px 30px rgba(0,0,0,.2)}
+.about h2{font-size:clamp(2.4rem,5vw,4.6rem);margin:18px 0 28px}
+.about .lead{font-family:'Jost',sans-serif;font-weight:400;font-size:clamp(1.15rem,1.7vw,1.4rem);line-height:1.5;color:var(--plum);margin-bottom:24px;padding-left:20px;border-left:2px solid var(--plum)}
+.about p{color:#3d3531;max-width:520px;margin-bottom:16px}
+.values{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.values span{border:1px solid rgba(35,29,26,.3);border-radius:40px;padding:9px 18px;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;transition:all .35s}
+.values span:hover{background:var(--plum);color:var(--cream);border-color:var(--plum)}
+
+/* ---------- Process ---------- */
+.process h2{font-size:clamp(2.6rem,6vw,5.4rem);margin:16px 0 70px}
+.steps{display:grid;grid-template-columns:1fr;gap:0;position:relative}
+@media(min-width:900px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{padding:34px 28px 40px 0;border-top:1px solid var(--line);position:relative}
+.step::before{content:"";position:absolute;top:-1px;left:0;height:1px;width:0;background:var(--plum);transition:width 1.4s var(--ease)}
+.step.in::before{width:100%}
+.step .num{font-family:'Italiana',serif;font-size:4.4rem;line-height:1;color:var(--sand);transition:color .5s}
+.step:hover .num{color:var(--plum)}
+.step h3{font-family:'Italiana',serif;font-weight:400;font-size:1.7rem;margin:16px 0 10px}
+.step p{color:var(--ink-soft);font-size:.95rem}
+
+/* ---------- Style quiz ---------- */
+.quiz{background:var(--olive);color:var(--cream);overflow:hidden}
+.quiz .wrap{display:grid;gap:50px}
+@media(min-width:960px){.quiz .wrap{grid-template-columns:1fr 1.3fr;align-items:center}}
+.quiz .eyebrow{color:#cfd0b8}
+.quiz h2{font-size:clamp(2.4rem,5vw,4.4rem);margin:16px 0 22px}
+.quiz p.desc{opacity:.8;max-width:400px}
+.q-box{background:rgba(246,243,238,.06);border:1px solid rgba(238,233,224,.2);padding:clamp(24px,4vw,44px);min-height:440px;display:flex;flex-direction:column}
+.q-progress{display:flex;gap:6px;margin-bottom:30px}
+.q-progress i{flex:1;height:2px;background:rgba(238,233,224,.2);transition:background .4s}
+.q-progress i.on{background:var(--cream)}
+.q-step{display:none;animation:qin .7s var(--ease-out)}
+.q-step.on{display:block}
+@keyframes qin{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+.q-step h3{font-family:'Italiana',serif;font-weight:400;font-size:clamp(1.6rem,2.8vw,2.3rem);margin-bottom:24px}
+.q-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.q-opts button{text-align:left;border:1px solid rgba(238,233,224,.25);padding:14px;display:flex;flex-direction:column;gap:12px;transition:all .35s}
+.q-opts button:hover{background:var(--cream);color:var(--olive);transform:translateY(-3px)}
+.q-opts .sw{height:60px;display:flex}
+.q-opts .sw i{flex:1}
+.q-opts span{font-size:.82rem;letter-spacing:.1em;text-transform:uppercase}
+.q-result{text-align:left}
+.q-result .display{font-size:clamp(2.4rem,4.6vw,3.8rem);margin:10px 0 16px}
+.q-result p{opacity:.85;margin-bottom:26px}
+.q-result .palette{display:flex;height:70px;margin-bottom:28px}
+.q-result .palette i{flex:1;transition:flex .5s var(--ease)}
+.q-result .palette i:hover{flex:2.4}
+.btn{display:inline-flex;align-items:center;gap:14px;padding:16px 28px;border-radius:50px;font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;transition:all .4s var(--ease-out);position:relative;overflow:hidden}
+.btn-light{background:var(--cream);color:var(--ink)}
+.btn-light:hover{background:var(--paper);transform:translateY(-2px)}
+.btn-dark{background:var(--plum);color:var(--cream)}
+.btn-dark:hover{background:var(--ink);transform:translateY(-2px)}
+.btn-ghost{border:1px solid currentColor}
+.btn .arr{transition:transform .4s var(--ease-out)}
+.btn:hover .arr{transform:translateX(5px)}
+
+/* ---------- Instagram ---------- */
+.insta-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.insta-head h2{font-size:clamp(2.2rem,4.6vw,4rem)}
+.insta-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:800px){.insta-grid{grid-template-columns:repeat(4,1fr)}}
+.insta-grid a{aspect-ratio:4/5;overflow:hidden;position:relative;background:var(--sand)}
+.insta-grid a img{transition:transform 1s var(--ease-out)}
+.insta-grid a::after{content:attr(data-cap);position:absolute;inset:0;background:rgba(79,59,60,.82);color:var(--cream);display:flex;align-items:flex-end;padding:18px;font-family:'Italiana',serif;font-size:1.35rem;line-height:1.2;opacity:0;transition:opacity .45s}
+.insta-grid a:hover::after{opacity:1}
+.insta-grid a:hover img{transform:scale(1.08)}
+
+/* ---------- Contact ---------- */
+.contact{background:var(--cream)}
+.contact .wrap{display:grid;gap:70px}
+@media(min-width:960px){.contact .wrap{grid-template-columns:1fr 1.2fr}}
+.contact h2{font-size:clamp(3rem,7vw,6.4rem);line-height:.95;margin:16px 0 30px}
+.contact h2 em{font-style:normal;color:var(--olive);position:relative;white-space:nowrap}
+.contact h2 em::after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:1px;background:currentColor;opacity:.5}
+.c-info{display:grid;gap:24px;margin-top:40px}
+.c-info div small{display:block;font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--taupe);margin-bottom:4px}
+.c-info a{border-bottom:1px solid transparent;transition:border-color .3s}
+.c-info a:hover{border-color:currentColor}
+form{display:grid;gap:30px}
+.field{position:relative}
+.field input,.field textarea,.field select{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(35,29,26,.3);padding:22px 0 10px;font:inherit;font-size:1.05rem;color:var(--ink);outline:none;resize:none;border-radius:0;transition:border-color .4s}
+.field label{position:absolute;left:0;top:22px;font-size:1rem;color:var(--ink-soft);pointer-events:none;transition:all .35s var(--ease-out)}
+.field input:focus,.field textarea:focus{border-color:var(--plum)}
+.field input:focus+label,.field input:not(:placeholder-shown)+label,.field textarea:focus+label,.field textarea:not(:placeholder-shown)+label{top:0;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--plum)}
+.row2{display:grid;gap:30px}
+@media(min-width:600px){.row2{grid-template-columns:1fr 1fr}}
+.chips-label{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:12px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{display:none}
+.chips label{border:1px solid rgba(35,29,26,.25);border-radius:40px;padding:9px 18px;font-size:.8rem;cursor:pointer;transition:all .3s}
+.chips input:checked+label{background:var(--plum);color:var(--cream);border-color:var(--plum)}
+.form-note{font-size:.8rem;color:var(--ink-soft)}
+
+/* ---------- Footer ---------- */
+footer{background:var(--ink);color:var(--cream);padding:90px 0 30px;overflow:hidden}
+.f-big{font-family:'Italiana',serif;font-size:clamp(3.4rem,15vw,15rem);line-height:.85;letter-spacing:.04em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(238,233,224,.35);transition:color .8s}
+.f-big:hover{color:var(--cream)}
+.f-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;margin-top:60px;padding-top:24px;border-top:1px solid rgba(238,233,224,.15);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;opacity:.7}
+.f-row nav{display:flex;gap:26px}
+.f-row a:hover{opacity:.6}
+
+/* ---------- WhatsApp float ---------- */
+.wa{position:fixed;right:20px;bottom:20px;z-index:80;width:58px;height:58px;border-radius:50%;background:var(--olive);color:var(--cream);display:grid;place-items:center;box-shadow:0 12px 30px rgba(35,29,26,.25);transform:scale(0);transition:transform .6s var(--ease-out)}
+.wa.show{transform:scale(1)}
+.wa:hover{background:var(--plum)}
+.wa svg{width:26px;height:26px}
+.wa::before{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid var(--olive);animation:ping 2.6s infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.7);opacity:0}}
+
+/* ---------- Toast ---------- */
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,calc(100% + 40px));background:var(--ink);color:var(--cream);padding:16px 26px;border-radius:50px;font-size:.85rem;z-index:120;transition:transform .6s var(--ease-out);max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body class="loading">
+
+<!-- Preloader -->
+<div class="loader" id="loader" aria-hidden="true">
+  <svg viewBox="0 0 120 70">
+    <path d="M6 66 V6 L30 50 L54 6 V66"/>
+    <path d="M64 66 V6 L88 50 L112 6 V66"/>
+  </svg>
+  <div class="ld-name">MARIANA MOTA</div>
+</div>
+
+<div class="cursor" id="cursor"><span id="cursorTxt">ver</span></div>
+
+<!-- Nav -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Mariana Mota Arquitetura — início">
+      <span class="display">MARIANA MOTA</span>
+      <small>ARQUITETURA E INTERIORES</small>
+    </a>
+    <ul>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#processo">Processo</a></li>
+    </ul>
+    <a href="#contato" class="cta-mini">Comece seu projeto</a>
+    <button class="burger" id="burger" aria-label="Abrir menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav class="mobile-menu" id="mobileMenu">
+  <a href="#projetos">Projetos</a>
+  <a href="#servicos">Serviços</a>
+  <a href="#sobre">Sobre</a>
+  <a href="#processo">Processo</a>
+  <a href="#contato">Contato</a>
+  <p>João Pessoa • Atendimento online</p>
+</nav>
+
+<main id="top">
+<!-- Hero -->
+<section class="hero" id="hero">
+  <div class="hero-media" id="heroMedia">
+    <div class="hero-slide on"><img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=2000&q=80" alt="Sala de estar com tons quentes e madeira"></div>
+    <div class="hero-slide"><img src="https://images.unsplash.com/photo-1604014237800-1c9102c219da?w=2000&q=80" alt="Ambiente integrado com iluminação suave"></div>
+    <div class="hero-slide"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=2000&q=80" alt="Interior contemporâneo com marcenaria"></div>
+  </div>
+  <div class="hero-content">
+    <div class="wrap">
+      <p class="eyebrow" style="color:var(--cream);margin-bottom:22px;opacity:.85">Arquitetura &nbsp;·&nbsp; Interiores &nbsp;·&nbsp; Consultoria</p>
+      <h1 class="display"><span class="line"><span>Espaços com</span></span><span class="line"><span>propósito.</span></span></h1>
+      <div class="hero-sub">
+        <p>Projetos que valorizam seu investimento e transformam sua rotina. João Pessoa • atendimento online para todo o Brasil.</p>
+        <div class="hero-dots" id="heroDots"><button class="on" aria-label="Imagem 1"></button><button aria-label="Imagem 2"></button><button aria-label="Imagem 3"></button></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">Role</div>
+</section>
+
+<!-- Manifesto -->
+<section class="sec manifesto">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow rv">Manifesto</p>
+      <h2 class="display words" id="manifesto" style="margin-top:22px">Acredito que a arquitetura vai além da estética. Um espaço deve funcionar, acolher e refletir quem vive nele.</h2>
+    </div>
+    <div class="side rv rv-d2">
+      <p>Por trás de cada projeto existe uma história, uma necessidade e uma ideia esperando para ganhar forma. Meu trabalho é escutar com atenção e traduzir isso em ambientes que fazem sentido para quem os habita.</p>
+      <div class="stats">
+        <div><b data-count="100" data-suffix="%">0</b><small>personalizado</small></div>
+        <div><b data-count="3" data-suffix=",22m²">0</b><small>sem desperdício</small></div>
+        <div><b data-count="24" data-suffix="h">0</b><small>de resposta</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Funcionalidade</span><span>Identidade</span><span>Acolhimento</span><span>Estética</span><span>Iluminação</span><span>Materialidade</span>
+    <span>Funcionalidade</span><span>Identidade</span><span>Acolhimento</span><span>Estética</span><span>Iluminação</span><span>Materialidade</span>
+  </div>
+</div>
+
+<!-- Projects -->
+<section class="projects" id="projetos">
+  <div class="wrap projects-head">
+    <div>
+      <p class="eyebrow rv">Portfólio</p>
+      <h2 class="display rv rv-d1" style="margin-top:14px">Projetos</h2>
+      <div class="filters rv rv-d2" id="filters">
+        <button class="on" data-f="all">Todos</button>
+        <button data-f="res">Residencial</button>
+        <button data-f="int">Interiores</button>
+        <button data-f="cons">Consultoria</button>
+      </div>
+    </div>
+    <p class="rv rv-d2">Cada ambiente nasce da rotina de quem vive nele. Arraste, role e explore alguns projetos.</p>
+  </div>
+  <div class="h-pin" id="hPin">
+    <div class="h-sticky">
+      <div class="h-track" id="hTrack">
+        <article class="card" data-cat="int" data-cursor="ver">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=900&q=80" alt="Banheiro com bancada e iluminação indireta" loading="lazy"><span class="tag">Interiores</span></div>
+          <div class="card-meta"><h3>Banheiro 3,22 m²</h3><span>João Pessoa</span></div>
+          <p>Compacto, completo e sem desperdiçar nenhum centímetro.</p>
+        </article>
+        <article class="card" data-cat="res" data-cursor="ver">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1615529182904-14819c35db37?w=900&q=80" alt="Sala de estar aconchegante" loading="lazy"><span class="tag">Residencial</span></div>
+          <div class="card-meta"><h3>Apartamento Jardins</h3><span>2026</span></div>
+          <p>Madeira, luz natural e convivência em cada canto.</p>
+        </article>
+        <article class="card" data-cat="int" data-cursor="ver">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?w=900&q=80" alt="Cozinha integrada com marcenaria" loading="lazy"><span class="tag">Interiores</span></div>
+          <div class="card-meta"><h3>Cozinha Integrada</h3><span>Cabo Branco</span></div>
+          <p>Marcenaria sob medida para uma rotina que acontece em família.</p>
+        </article>
+        <article class="card" data-cat="cons" data-cursor="ver">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=900&q=80" alt="Quarto em tons neutros" loading="lazy"><span class="tag">Consultoria</span></div>
+          <div class="card-meta"><h3>Suíte Serena</h3><span>Online</span></div>
+          <p>Consultoria de interiores: o mesmo espaço, outra sensação.</p>
+        </article>
+        <article class="card" data-cat="res" data-cursor="ver">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=900&q=80" alt="Fachada de casa contemporânea" loading="lazy"><span class="tag">Residencial</span></div>
+          <div class="card-meta"><h3>Casa Altiplano</h3><span>Em projeto</span></div>
+          <p>Volumes simples, sombra generosa e jardim como extensão da casa.</p>
+        </article>
+        <article class="card" data-cat="cons" data-cursor="ver">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1615876234886-fd9a39fda97f?w=900&q=80" alt="Sala com iluminação quente" loading="lazy"><span class="tag">Consultoria</span></div>
+          <div class="card-meta"><h3>Luz que acolhe</h3><span>Online</span></div>
+          <p>Ajustes de iluminação para uma casa que não parece fria.</p>
+        </article>
+      </div>
+      <div class="h-progress"><i id="hBar"></i></div>
+      <div class="h-count" id="hCount">01 / 06</div>
+    </div>
+  </div>
+</section>
+
+<!-- Before / after -->
+<section class="sec compare-sec">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow rv">Do papel ao real</p>
+      <h2 class="display rv rv-d1">Da ideia ao <span class="serif-i" style="color:var(--plum)">ambiente</span>.</h2>
+      <p class="rv rv-d2">Arraste e veja como o projeto sai do estudo e ganha cor, textura e luz. Tudo é pensado antes da obra começar — para você decidir com segurança e sem surpresas.</p>
+    </div>
+    <div class="compare rv rv-d2" id="compare" data-cursor="arraste">
+      <img src="https://images.unsplash.com/photo-1617103996702-96ff29b1c467?w=1600&q=80" alt="Ambiente finalizado">
+      <div class="before-wrap" id="beforeWrap"><img class="before" src="https://images.unsplash.com/photo-1617103996702-96ff29b1c467?w=1600&q=80" alt="Estudo do ambiente"></div>
+      <div class="handle" id="handle"></div>
+      <span class="lbl l">Estudo</span><span class="lbl r">Projeto</span>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="sec services" id="servicos">
+  <div class="wrap">
+    <div class="services-head">
+      <div><p class="eyebrow rv">O que eu faço</p><h2 class="display rv rv-d1">Serviços</h2></div>
+      <p class="rv rv-d2">Do apartamento completo à consultoria pontual — escolha o formato que cabe no seu momento.</p>
+    </div>
+    <div id="svcList">
+      <div class="svc open rv" data-img="https://images.unsplash.com/photo-1615529182904-14819c35db37?w=600&q=80">
+        <button class="svc-btn"><span class="n">01</span><h3>Projeto de interiores</h3><span class="pl"></span></button>
+        <div class="svc-body"><div class="svc-inner"><div class="svc-content">
+          <p>Projeto completo do ambiente: layout, marcenaria, iluminação, revestimentos, mobiliário e decoração, com detalhamento para execução.</p>
+          <ul><li>Estudo de layout</li><li>Imagens 3D realistas</li><li>Detalhamento executivo</li><li>Lista de compras</li></ul>
+          <ul><li>Residencial e comercial</li><li>Presencial ou online</li><li>Acompanhamento de obra opcional</li></ul>
+        </div></div></div>
+      </div>
+      <div class="svc rv" data-img="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80">
+        <button class="svc-btn"><span class="n">02</span><h3>Arquitetura residencial</h3><span class="pl"></span></button>
+        <div class="svc-body"><div class="svc-inner"><div class="svc-content">
+          <p>Da implantação no terreno à fachada: casas pensadas para o clima, a luz e a forma como você quer viver.</p>
+          <ul><li>Estudo preliminar</li><li>Anteprojeto</li><li>Projeto legal</li><li>Projeto executivo</li></ul>
+          <ul><li>Compatibilização</li><li>Paisagismo integrado</li><li>Reformas e ampliações</li></ul>
+        </div></div></div>
+      </div>
+      <div class="svc rv" data-img="https://images.unsplash.com/photo-1617806118233-18e1de247200?w=600&q=80">
+        <button class="svc-btn"><span class="n">03</span><h3>Consultoria de interiores</h3><span class="pl"></span></button>
+        <div class="svc-body"><div class="svc-inner"><div class="svc-content">
+          <p>Para quem quer transformar o espaço sem um projeto completo: orientações objetivas sobre layout, cores, iluminação e peças-chave.</p>
+          <ul><li>Encontro de diagnóstico</li><li>Moodboard e paleta</li><li>Indicação de produtos</li></ul>
+          <ul><li>Ideal para pequenos ajustes</li><li>Investimento enxuto</li></ul>
+        </div></div></div>
+      </div>
+      <div class="svc rv" data-img="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80">
+        <button class="svc-btn"><span class="n">04</span><h3>Atendimento online</h3><span class="pl"></span></button>
+        <div class="svc-body"><div class="svc-inner"><div class="svc-content">
+          <p>Seu projeto de qualquer lugar do Brasil, com reuniões por vídeo, apresentação em 3D e todo o material digital para executar.</p>
+          <ul><li>Reuniões por vídeo</li><li>Medição guiada</li><li>Entrega 100% digital</li></ul>
+          <ul><li>Mesma qualidade do presencial</li><li>Cronograma claro</li></ul>
+        </div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="svc-float" id="svcFloat"><img src="" alt=""></div>
+</section>
+
+<!-- About -->
+<section class="sec about" id="sobre">
+  <div class="wrap">
+    <div class="about-img rv">
+      <div class="frame"></div>
+      <div class="mask"><img src="https://images.unsplash.com/photo-1594026112284-02bb6f3352fe?w=1000&q=80" alt="Foto da arquiteta Mariana Mota (substituir pelo retrato dela)"></div>
+      <span class="about-sig">MM</span>
+    </div>
+    <div>
+      <p class="eyebrow rv">Sobre mim</p>
+      <h2 class="display rv rv-d1">Sou Mariana Mota, arquiteta de interiores.</h2>
+      <p class="lead rv rv-d2">Mais do que projetar ambientes, gosto de entender pessoas.</p>
+      <p class="rv rv-d2">Acredito que a arquitetura deve refletir quem somos, como vivemos e o que valorizamos. Por isso, cada projeto é pensado para unir estética, funcionalidade e identidade — criando espaços que fazem sentido para quem os habita.</p>
+      <p class="rv rv-d3">Sempre soube que queria criar, e a arquitetura me guiou até aqui. Hoje atendo em João Pessoa e online, acompanhando cada etapa de perto.</p>
+      <div class="values rv rv-d3"><span>Escuta</span><span>Funcionalidade</span><span>Identidade</span><span>Transparência</span><span>Maximalismo na medida</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section class="sec process" id="processo">
+  <div class="wrap">
+    <p class="eyebrow rv">Como funciona</p>
+    <h2 class="display rv rv-d1">O processo</h2>
+    <div class="steps">
+      <div class="step rv"><span class="num">01</span><h3>Conversa</h3><p>Entendo sua rotina, seus desejos e o investimento planejado. Sem compromisso.</p></div>
+      <div class="step rv rv-d1"><span class="num">02</span><h3>Conceito</h3><p>Layout, moodboard e primeiras ideias para validarmos juntos a direção do projeto.</p></div>
+      <div class="step rv rv-d2"><span class="num">03</span><h3>Projeto</h3><p>Imagens 3D realistas e detalhamento completo para você enxergar tudo antes da obra.</p></div>
+      <div class="step rv rv-d3"><span class="num">04</span><h3>Realização</h3><p>Entrega executiva, lista de compras e acompanhamento para o projeto sair do papel.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Quiz -->
+<section class="sec quiz" id="estilo">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow rv">Brinque um pouco</p>
+      <h2 class="display rv rv-d1">Qual é o estilo da sua casa?</h2>
+      <p class="desc rv rv-d2">Três perguntas rápidas para descobrir a atmosfera que combina com você — e começar a conversa do seu projeto com o pé direito.</p>
+    </div>
+    <div class="q-box rv rv-d2" id="quiz">
+      <div class="q-progress"><i class="on"></i><i></i><i></i></div>
+      <div class="q-step on">
+        <h3>Qual paleta te abraça?</h3>
+        <div class="q-opts">
+          <button data-v="a"><div class="sw"><i style="background:#EEE9E0"></i><i style="background:#C9BFAF"></i><i style="background:#8E7F6E"></i></div><span>Areia & linho</span></button>
+          <button data-v="b"><div class="sw"><i style="background:#7A2E22"></i><i style="background:#C4692F"></i><i style="background:#4E5330"></i></div><span>Terra & floresta</span></button>
+          <button data-v="c"><div class="sw"><i style="background:#F2F2EF"></i><i style="background:#9A9A96"></i><i style="background:#1F1F1E"></i></div><span>Preto & branco</span></button>
+          <button data-v="d"><div class="sw"><i style="background:#4F3B3C"></i><i style="background:#B98A6A"></i><i style="background:#D9C7B0"></i></div><span>Vinho & caramelo</span></button>
+        </div>
+      </div>
+      <div class="q-step">
+        <h3>Um sábado perfeito em casa é…</h3>
+        <div class="q-opts">
+          <button data-v="a"><span>Livro, café e luz natural</span></button>
+          <button data-v="b"><span>Casa cheia, plantas e música</span></button>
+          <button data-v="c"><span>Tudo no lugar, silêncio</span></button>
+          <button data-v="d"><span>Jantar longo com amigos</span></button>
+        </div>
+      </div>
+      <div class="q-step">
+        <h3>Qual material você quer tocar?</h3>
+        <div class="q-opts">
+          <button data-v="a"><span>Linho cru</span></button>
+          <button data-v="b"><span>Palhinha & madeira</span></button>
+          <button data-v="c"><span>Concreto & metal</span></button>
+          <button data-v="d"><span>Veludo & mármore</span></button>
+        </div>
+      </div>
+      <div class="q-step q-result" id="qResult"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Instagram -->
+<section class="sec insta">
+  <div class="wrap">
+    <div class="insta-head">
+      <div><p class="eyebrow rv">@marianamotarquitetura</p><h2 class="display rv rv-d1">No Instagram</h2></div>
+      <a class="btn btn-ghost rv rv-d2" href="https://www.instagram.com/marianamotarquitetura/" target="_blank" rel="noopener">Seguir <span class="arr">→</span></a>
+    </div>
+    <div class="insta-grid">
+      <a class="rv" href="https://www.instagram.com/marianamotarquitetura/" target="_blank" rel="noopener" data-cap="5 erros de iluminação que deixam sua casa fria" data-cursor="abrir"><img src="https://images.unsplash.com/photo-1618219908412-a29a1bb7b86e?w=700&q=80" alt="" loading="lazy"></a>
+      <a class="rv rv-d1" href="https://www.instagram.com/marianamotarquitetura/" target="_blank" rel="noopener" data-cap="O que vi na CasaCor e colocaria nos meus projetos" data-cursor="abrir"><img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=700&q=80" alt="" loading="lazy"></a>
+      <a class="rv rv-d2" href="https://www.instagram.com/marianamotarquitetura/" target="_blank" rel="noopener" data-cap="Banheiro de 3,22 m² sem desperdiçar nenhum centímetro" data-cursor="abrir"><img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=700&q=80" alt="" loading="lazy"></a>
+      <a class="rv rv-d3" href="https://www.instagram.com/marianamotarquitetura/" target="_blank" rel="noopener" data-cap="Por que não usar IA para planejar a reforma da sua casa?" data-cursor="abrir"><img src="https://images.unsplash.com/photo-1615874959474-d609969a20ed?w=700&q=80" alt="" loading="lazy"></a>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="sec contact" id="contato">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow rv">Contato</p>
+      <h2 class="display rv rv-d1">Vamos criar <em>juntos</em>?</h2>
+      <p class="rv rv-d2" style="color:var(--ink-soft);max-width:420px">Conte um pouco sobre o seu espaço. Respondo pessoalmente em até 24h e, se fizer sentido, marcamos uma conversa.</p>
+      <div class="c-info rv rv-d3">
+        <div><small>WhatsApp</small><a href="https://wa.me/5583999365347" target="_blank" rel="noopener">(83) 99936-5347 →</a></div>
+        <div><small>Orçamento</small><a href="https://docs.google.com/forms/d/e/1FAIpQLScY1tOTZ-wOEtOMrIipFggmHb91k7WV2p-0v-ES2eXSb-rVXQ/viewform" target="_blank" rel="noopener">Preencher formulário →</a></div>
+        <div><small>Onde</small><span>João Pessoa, PB • Atendimento online</span></div>
+        <div><small>Instagram</small><a href="https://www.instagram.com/marianamotarquitetura/" target="_blank" rel="noopener">@marianamotarquitetura</a></div>
+      </div>
+    </div>
+    <form id="form" class="rv rv-d2" novalidate>
+      <div class="row2">
+        <div class="field"><input id="fName" placeholder=" " required><label for="fName">Seu nome</label></div>
+        <div class="field"><input id="fCity" placeholder=" "><label for="fCity">Cidade</label></div>
+      </div>
+      <div>
+        <span class="chips-label">O que você precisa?</span>
+        <div class="chips">
+          <input type="radio" name="svc" id="s1" value="Projeto de interiores" checked><label for="s1">Interiores</label>
+          <input type="radio" name="svc" id="s2" value="Arquitetura residencial"><label for="s2">Arquitetura</label>
+          <input type="radio" name="svc" id="s3" value="Consultoria"><label for="s3">Consultoria</label>
+          <input type="radio" name="svc" id="s4" value="Ainda não sei"><label for="s4">Ainda não sei</label>
+        </div>
+      </div>
+      <div>
+        <span class="chips-label">Qual ambiente?</span>
+        <div class="chips">
+          <input type="checkbox" name="amb" id="a1" value="Sala"><label for="a1">Sala</label>
+          <input type="checkbox" name="amb" id="a2" value="Cozinha"><label for="a2">Cozinha</label>
+          <input type="checkbox" name="amb" id="a3" value="Quarto"><label for="a3">Quarto</label>
+          <input type="checkbox" name="amb" id="a4" value="Banheiro"><label for="a4">Banheiro</label>
+          <input type="checkbox" name="amb" id="a5" value="Casa completa"><label for="a5">Casa completa</label>
+          <input type="checkbox" name="amb" id="a6" value="Comercial"><label for="a6">Comercial</label>
+        </div>
+      </div>
+      <div class="field"><textarea id="fMsg" rows="3" placeholder=" "></textarea><label for="fMsg">Conte sobre o seu espaço</label></div>
+      <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+        <button class="btn btn-dark" type="submit">Enviar pelo WhatsApp <span class="arr">→</span></button>
+        <a class="btn btn-ghost" href="https://docs.google.com/forms/d/e/1FAIpQLScY1tOTZ-wOEtOMrIipFggmHb91k7WV2p-0v-ES2eXSb-rVXQ/viewform" target="_blank" rel="noopener">Solicitar orçamento <span class="arr">→</span></a>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-big">MARIANA MOTA</div>
+    <div class="f-row">
+      <span>© 2026 Mariana Mota Arquitetura e Interiores</span>
+      <nav><a href="https://www.instagram.com/marianamotarquitetura/" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/5583999365347" target="_blank" rel="noopener">WhatsApp</a><a href="https://docs.google.com/forms/d/e/1FAIpQLScY1tOTZ-wOEtOMrIipFggmHb91k7WV2p-0v-ES2eXSb-rVXQ/viewform" target="_blank" rel="noopener">Orçamento</a><a href="#top">Topo ↑</a></nav>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" id="wa" href="https://wa.me/5583999365347" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+</a>
+<div class="toast" id="toast"></div>
+
+<script>
+// ⚙️ Troque pelo número real da Mariana (DDI+DDD+número, só dígitos)
+const WHATSAPP = "5583999365347";
+
+const $ = (s,c=document)=>c.querySelector(s), $$ = (s,c=document)=>[...c.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Preloader
+function reveal(){ $('#loader').classList.add('done'); document.body.classList.remove('loading'); document.body.classList.add('ready'); }
+setTimeout(reveal, reduce?0:1700);
+
+// Image fallback (soft gradient if a photo fails)
+$$('img').forEach(img=>img.addEventListener('error',()=>{img.style.opacity=0; img.parentElement.style.background='linear-gradient(135deg,#C9BFAF,#5A3A2C)';}));
+
+// Cursor
+const cur = $('#cursor'), curTxt = $('#cursorTxt');
+let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+(function loop(){cx+=(mx-cx)*.18;cy+=(my-cy)*.18;cur.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%)`;requestAnimationFrame(loop)})();
+document.addEventListener('mouseover',e=>{
+  const t=e.target.closest('[data-cursor]');
+  if(t){cur.classList.add('big');curTxt.textContent=t.dataset.cursor}else cur.classList.remove('big');
+});
+document.addEventListener('mouseleave',()=>cur.classList.add('hide'));
+document.addEventListener('mouseenter',()=>cur.classList.remove('hide'));
+
+// Nav
+const nav=$('#nav');
+const onScrollNav=()=>{ nav.classList.toggle('solid', scrollY > innerHeight*.75); $('#wa').classList.toggle('show', scrollY>innerHeight*.6); };
+$('#burger').addEventListener('click',()=>document.body.classList.toggle('menu-open'));
+$$('#mobileMenu a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('menu-open')));
+
+// Hero slideshow + parallax
+const slides=$$('.hero-slide'), dots=$$('#heroDots button'); let si=0, sTimer;
+function go(i){ slides[si].classList.remove('on'); dots[si].classList.remove('on'); si=i; slides[si].classList.add('on'); void dots[si].offsetWidth; dots[si].classList.add('on'); clearTimeout(sTimer); sTimer=setTimeout(()=>go((si+1)%slides.length),6000); }
+dots.forEach((d,i)=>d.addEventListener('click',()=>go(i)));
+sTimer=setTimeout(()=>go(1),6000);
+
+// Reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.15,rootMargin:'0px 0px -5% 0px'});
+$$('.rv,.mask,.step').forEach(el=>io.observe(el));
+
+// Manifesto word highlight
+const man=$('#manifesto');
+man.innerHTML=man.textContent.trim().split(' ').map(w=>`<span>${w} </span>`).join('');
+const words=$$('span',man);
+
+// Counters
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return; const el=e.target, to=+el.dataset.count, suf=el.dataset.suffix||''; let t0=null;
+  const step=ts=>{ t0??=ts; const p=Math.min((ts-t0)/1600,1), v=Math.round(to*(1-Math.pow(1-p,3))); el.textContent=v+suf; if(p<1) requestAnimationFrame(step); };
+  requestAnimationFrame(step); cio.unobserve(el);
+}),{threshold:.6});
+$$('[data-count]').forEach(el=>cio.observe(el));
+
+// Horizontal projects
+const pin=$('#hPin'), track=$('#hTrack'), bar=$('#hBar'), count=$('#hCount'), cards=$$('.card');
+const isDesk=()=>innerWidth>800;
+function sizePin(){ if(isDesk()){ const dist=track.scrollWidth-innerWidth; pin.style.height=(innerHeight+dist)+'px'; } else pin.style.height='auto'; }
+function hScroll(){
+  if(!isDesk()){ const p=track.scrollLeft/Math.max(1,track.scrollWidth-track.clientWidth); bar.style.width=(p*100)+'%'; count.textContent=String(Math.min(cards.length,Math.round(p*(cards.length-1))+1)).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0'); return; }
+  const r=pin.getBoundingClientRect(), dist=track.scrollWidth-innerWidth;
+  const p=Math.min(Math.max(-r.top/(pin.offsetHeight-innerHeight),0),1);
+  track.style.transform=`translate3d(${-p*dist}px,0,0)`;
+  bar.style.width=(p*100)+'%';
+  count.textContent=String(Math.min(cards.length,Math.floor(p*(cards.length-.01))+1)).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');
+}
+track.addEventListener('scroll',hScroll,{passive:true});
+$$('#filters button').forEach(b=>b.addEventListener('click',()=>{
+  $$('#filters button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+  cards.forEach(c=>c.classList.toggle('dim', b.dataset.f!=='all' && c.dataset.cat!==b.dataset.f));
+}));
+
+// Main scroll loop
+function onScroll(){
+  onScrollNav();
+  const y=scrollY;
+  if(y<innerHeight) $('#heroMedia').style.transform=`translate3d(0,${y*.3}px,0)`;
+  // manifesto words
+  const r=man.getBoundingClientRect(); const p=Math.min(Math.max((innerHeight*.85-r.top)/(r.height+innerHeight*.4),0),1);
+  const n=Math.floor(p*words.length*1.15); words.forEach((w,i)=>w.style.opacity=i<n?1:.15);
+  hScroll();
+}
+addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});
+addEventListener('resize',()=>{sizePin();onScroll()});
+sizePin(); onScroll();
+
+// Before/after
+const cmp=$('#compare'), bw=$('#beforeWrap'), hd=$('#handle'); let drag=false;
+function setCmp(x){ const r=cmp.getBoundingClientRect(); const p=Math.min(Math.max((x-r.left)/r.width,0),1)*100; bw.style.clipPath=`inset(0 ${100-p}% 0 0)`; hd.style.left=p+'%'; }
+cmp.addEventListener('pointerdown',e=>{drag=true;setCmp(e.clientX);cmp.setPointerCapture(e.pointerId)});
+cmp.addEventListener('pointermove',e=>{ if(drag || e.pointerType==='mouse') setCmp(e.clientX)});
+cmp.addEventListener('pointerup',()=>drag=false);
+// intro sweep
+new IntersectionObserver((es,o)=>es.forEach(e=>{ if(!e.isIntersecting) return; o.disconnect(); let t0=null; const r=cmp.getBoundingClientRect();
+  const a=ts=>{t0??=ts; const p=Math.min((ts-t0)/1800,1); const v=.5+Math.sin(p*Math.PI*2)*.3*(1-p); setCmp(r.left+r.width*v); if(p<1) requestAnimationFrame(a)}; requestAnimationFrame(a);
+}),{threshold:.5}).observe(cmp);
+
+// Services accordion + floating image
+const svcs=$$('.svc'), fl=$('#svcFloat'), flImg=$('img',fl);
+svcs.forEach(s=>{
+  $('.svc-btn',s).addEventListener('click',()=>{ const open=s.classList.contains('open'); svcs.forEach(x=>x.classList.remove('open')); if(!open) s.classList.add('open'); });
+  s.addEventListener('mouseenter',()=>{ flImg.src=s.dataset.img; fl.classList.add('on'); });
+  s.addEventListener('mouseleave',()=>fl.classList.remove('on'));
+  s.addEventListener('mousemove',e=>{ fl.style.left=(e.clientX+170)+'px'; fl.style.top=e.clientY+'px'; });
+});
+
+// Quiz
+const styles={
+  a:{name:'Natural Sereno',txt:'Luz natural, linho, madeira clara e uma casa que respira. Você valoriza calma e conforto sem excessos.',pal:['#EEE9E0','#D8CDBB','#B5A68F','#8E7F6E','#5C534D']},
+  b:{name:'Brasilidade Viva',txt:'Plantas, palhinha, madeira escura e cor da terra. Sua casa tem calor, memória e gente circulando.',pal:['#7A2E22','#C4692F','#D9B98C','#4E5330','#2E3320']},
+  c:{name:'Contemporâneo Essencial',txt:'Linhas limpas, contraste e organização. Cada peça tem um porquê — e o vazio também é design.',pal:['#F2F2EF','#D3D2CD','#9A9A96','#4A4946','#1F1F1E']},
+  d:{name:'Maximalismo Elegante',txt:'Veludo, mármore, vinho e camadas de textura. Uma casa cheia de personalidade, do jeito que a Mariana ama.',pal:['#4F3B3C','#7B4B45','#B98A6A','#D9C7B0','#2A2220']}
+};
+const qSteps=$$('.q-step'), qBars=$$('.q-progress i'), ans=[]; let qi=0;
+$$('.q-opts button').forEach(b=>b.addEventListener('click',()=>{
+  ans.push(b.dataset.v); qSteps[qi].classList.remove('on'); qi++;
+  if(qi<3){ qSteps[qi].classList.add('on'); qBars[qi].classList.add('on'); return; }
+  const tally={}; ans.forEach(a=>tally[a]=(tally[a]||0)+1);
+  const k=Object.keys(tally).sort((x,y)=>tally[y]-tally[x] || ans.indexOf(x)-ans.indexOf(y))[0], s=styles[k];
+  $('#qResult').innerHTML=`<p class="eyebrow" style="color:#cfd0b8">Seu estilo é</p><div class="display">${s.name}</div><p>${s.txt}</p><div class="palette">${s.pal.map(c=>`<i style="background:${c}" title="${c}"></i>`).join('')}</div><div style="display:flex;gap:12px;flex-wrap:wrap"><a href="#contato" class="btn btn-light" id="qGo">Quero um projeto assim <span class="arr">→</span></a><button class="btn btn-ghost" id="qAgain">Refazer</button></div>`;
+  qSteps[3].classList.add('on');
+  $('#qGo').addEventListener('click',()=>{ $('#fMsg').value=`Fiz o teste no site e meu estilo é "${s.name}". `; });
+  $('#qAgain').addEventListener('click',()=>{ ans.length=0; qi=0; qSteps.forEach(x=>x.classList.remove('on')); qSteps[0].classList.add('on'); qBars.forEach((x,i)=>x.classList.toggle('on',i===0)); });
+}));
+
+// Form → WhatsApp
+function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('on'); setTimeout(()=>t.classList.remove('on'),3800); }
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('#fName').value.trim(); if(!name){ $('#fName').focus(); toast('Me conta seu nome? 🙂'); return; }
+  const svc=$('input[name=svc]:checked').value, amb=$$('input[name=amb]:checked').map(i=>i.value).join(', ');
+  const msg=`Olá, Mariana! Sou ${name}${$('#fCity').value?' de '+$('#fCity').value:''}.\nTenho interesse em: ${svc}${amb?' ('+amb+')':''}.\n${$('#fMsg').value}`;
+  if(!WHATSAPP){ toast('Prévia: o WhatsApp abriria com sua mensagem pronta.'); console.log(msg); return; }
+  open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,'_blank');
+});
+</script>
+</body>
+</html>
